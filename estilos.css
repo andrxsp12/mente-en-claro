@@ -8,7 +8,7 @@
 @media(max-width:800px){.portada{grid-template-columns:1fr;padding-top:55px}.visual-portada{min-height:290px}.enlaces{display:none;position:absolute;top:70px;left:0;right:0;background:#080e1d;padding:18px 4%;border-bottom:1px solid var(--borde)}.enlaces.abierto{display:grid;grid-template-columns:1fr 1fr}.menu-movil{display:block}.tres-columnas{grid-template-columns:1fr 1fr}.dos-columnas{grid-template-columns:1fr}}@media(max-width:540px){.tres-columnas,.pasos{grid-template-columns:1fr}.portada h1{font-size:3.2rem}.mito{align-items:flex-start;flex-direction:column}.visual-portada{transform:scale(.85)}.seccion{padding:55px 0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 /* === ESTILOS DEL JUEGO DEL CARRITO === */
-.juego-carrito-seccion {
+.juego-carrito-seccion, .juego-shooter-seccion {
   padding: 60px 20px;
   text-align: center;
 }
@@ -63,7 +63,8 @@
   box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
 }
 
-#canvasCarrito {
+#canvasCarrito, #canvasCS {
+
   display: block;
   width: 100%;
   height: auto;
