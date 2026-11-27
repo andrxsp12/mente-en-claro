@@ -133,283 +133,134 @@ enlaces.querySelectorAll("a").forEach((enlace) => {
     menuMovil.setAttribute("aria-expanded", "false");
   });
 });
-// === JUEGO DEL CARRITO CON DOS PUERTAS ===
-document.addEventListener("DOMContentLoaded", () => {
+// === JUEGO DEL CARRITO (VERSIÓN BLINDADA) ===
+(function iniciarJuegoCarrito() {
   const canvas = document.getElementById("canvasCarrito");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
 
   const overlay = document.getElementById("overlay-carrito");
-  const tituloOverlay = document.getElementById("titulo-overlay");
-  const textoOverlay = document.getElementById("texto-overlay");
+  const tituloOverlay = overlay ? overlay.querySelector("h3") : null;
+  const textoOverlay = overlay ? overlay.querySelector("p") : null;
   const btnIniciar = document.getElementById("btn-iniciar-carrito");
-  const preguntaEl = document.getElementById("carrito-pregunta");
+  const preguntaEl = document.querySelector(".caja-pregunta-carrito");
   const puntosEl = document.getElementById("carrito-puntos");
   const vidasEl = document.getElementById("carrito-vidas");
-  const progresoEl = document.getElementById("carrito-progreso");
+  const nivelEl = document.getElementById("carrito-nivel") || document.getElementById("carrito-progreso");
 
-  const preguntasCarrito = [
-    {
-      pregunta: "¿Qué mensajeros químicos usan las neuronas para comunicarse?",
-      izq: "Neurotransmisores",
-      der: "Glóbulos rojos",
-      correcta: "izq",
-      dato: "Las neuronas liberan neurotransmisores en la sinapsis."
-    },
-    {
-      pregunta: "Si una sustancia es de origen natural, ¿significa que es 100% segura?",
-      izq: "Sí, no tiene riesgos",
-      der: "No, también conlleva riesgos",
-      correcta: "der",
-      dato: "Natural no equivale a inofensivo; muchas toxinas son naturales."
-    },
-    {
-      pregunta: "¿Qué debes hacer ante un video viral que promete efectos milagrosos?",
-      izq: "Verificar en fuentes científicas",
-      der: "Creerlo si tiene muchos likes",
-      correcta: "izq",
-      dato: "La popularidad en redes no garantiza validez científica."
-    },
-    {
-      pregunta: "¿Qué sistema del cuerpo alteran principalmente las sustancias psicoactivas?",
-      izq: "Sistema digestivo",
-      der: "Sistema nervioso central",
-      correcta: "der",
-      dato: "Actúan sobre el cerebro y el sistema nervioso central."
-    },
-    {
-      pregunta: "¿Todas las sustancias psicoactivas producen el mismo efecto en todos?",
-      izq: "No, varía según la persona",
-      der: "Sí, el efecto es idéntico",
-      correcta: "izq",
-      dato: "Influyen factores biológicos, dosis y contexto."
-    },
-    {
-      pregunta: "¿Cuál es una fuente confiable para consultar sobre salud y prevención?",
-      izq: "Cadenas anónimas de chat",
-      der: "Organismos como la OMS o NIDA",
-      correcta: "der",
-      dato: "La OMS y el NIDA publican evidencia científica revisada."
-    }
+  const bancoCarrito = [
+    { q: "¿Qué parte del cerebro adolescente aún está en desarrollo?", izq: "Corteza prefrontal", der: "El cerebelo", ok: "izq" },
+    { q: "¿Cómo actúan la mayoría de las drogas en el cerebro?", izq: "Mejoran la memoria", der: "Alteran la dopamina", ok: "der" },
+    { q: "Un producto que dice «100% natural»...", izq: "Puede ser muy tóxico", der: "Nunca hace daño", ok: "izq" },
+    { q: "¿Qué aumenta el riesgo al mezclar distintas sustancias?", izq: "Se anulan entre sí", der: "Potencia daños graves", ok: "der" },
+    { q: "El consumo en la adolescencia afecta principalmente...", izq: "Atención y control", der: "Solo el sentido del oído", ok: "izq" },
+    { q: "¿Cuál es una fuente confiable sobre salud y prevención?", izq: "Rumores en redes", der: "OMS, NIDA o médicos", ok: "der" }
   ];
 
-  let indice = 0;
-  let puntos = 0;
-  let vidas = 3;
-  let carril = 0; // 0 = izquierda, 1 = derecha
-  let carX = 260;
-  let puertaY = -120;
-  let velocidad = 2.6;
-  let jugando = false;
-  let offsetLinea = 0;
-  let mensajeFeedback = "";
-  let colorFeedback = "#00f0ff";
-  let timerFeedback = 0;
+  let jugando = false, puntos = 0, vidas = 3, idx = 0, carril = 0, autoX = 270, portonY = -90, vel = 3.2, lineaOffset = 0;
 
   function actualizarHUD() {
-    puntosEl.textContent = puntos;
-    vidasEl.textContent = "❤️".repeat(Math.max(0, vidas));
-    progresoEl.textContent = `${Math.min(indice + 1, preguntasCarrito.length)}/${preguntasCarrito.length}`;
+    if (puntosEl) puntosEl.textContent = puntos;
+    if (vidasEl) vidasEl.textContent = "❤️".repeat(Math.max(0, vidas)) || "💔";
+    if (nivelEl) nivelEl.textContent = `${Math.min(idx + 1, bancoCarrito.length)}/${bancoCarrito.length}`;
   }
 
-  function iniciarJuego() {
-    indice = 0;
-    puntos = 0;
-    vidas = 3;
-    carril = 0;
-    carX = 260;
-    puertaY = -120;
-    velocidad = 2.6;
-    jugando = true;
-    mensajeFeedback = "";
-    overlay.style.display = "none";
-    preguntaEl.textContent = preguntasCarrito[0].pregunta;
+  function cargarPregunta() {
+    if (idx >= bancoCarrito.length) {
+      jugando = false;
+      if (overlay) overlay.style.display = "flex";
+      if (tituloOverlay) tituloOverlay.textContent = "¡Meta Alcanzada!";
+      if (textoOverlay) textoOverlay.textContent = `Completaste el circuito con ${puntos} puntos.`;
+      if (btnIniciar) btnIniciar.textContent = "Jugar de Nuevo";
+      return;
+    }
+    if (preguntaEl) preguntaEl.textContent = bancoCarrito[idx].q;
+    portonY = -90;
     actualizarHUD();
-    requestAnimationFrame(bucleJuego);
   }
-
-  function moverCarril(nuevoCarril) {
-    if (!jugando) return;
-    carril = nuevoCarril;
-  }
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") moverCarril(0);
-    if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") moverCarril(1);
-  });
-
-  document.getElementById("btn-izq").addEventListener("click", () => moverCarril(0));
-  document.getElementById("btn-der").addEventListener("click", () => moverCarril(1));
-  btnIniciar.addEventListener("click", iniciarJuego);
 
   function dibujarCarretera() {
-    // Fondo oscuro espacial
-    ctx.fillStyle = "#070b19";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    // Pista en perspectiva
-    ctx.fillStyle = "#0f172a";
-    ctx.beginPath();
-    ctx.moveTo(220, 0);
-    ctx.lineTo(580, 0);
-    ctx.lineTo(740, canvas.height);
-    ctx.lineTo(60, canvas.height);
-    ctx.closePath();
-    ctx.fill();
-
-    // Bordes neón
-    ctx.strokeStyle = "#00f0ff";
-    ctx.lineWidth = 4;
-    ctx.shadowBlur = 15;
-    ctx.shadowColor = "#00f0ff";
-    ctx.beginPath();
-    ctx.moveTo(220, 0);
-    ctx.lineTo(60, canvas.height);
-    ctx.moveTo(580, 0);
-    ctx.lineTo(740, canvas.height);
-    ctx.stroke();
-
-    // Línea divisoria animada
-    ctx.strokeStyle = "#8b5cf6";
-    ctx.shadowColor = "#8b5cf6";
-    ctx.setLineDash([30, 25]);
-    ctx.lineDashOffset = -offsetLinea;
-    ctx.beginPath();
-    ctx.moveTo(400, 0);
-    ctx.lineTo(400, canvas.height);
-    ctx.stroke();
+    ctx.fillStyle = "#070b19"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#111827"; ctx.fillRect(140, 0, 520, canvas.height);
+    ctx.strokeStyle = "#00f0ff"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(140, 0); ctx.lineTo(140, canvas.height); ctx.moveTo(660, 0); ctx.lineTo(660, canvas.height); ctx.stroke();
+    ctx.strokeStyle = "rgba(139, 92, 246, 0.65)"; ctx.lineWidth = 4;
+    ctx.setLineDash([28, 22]); ctx.lineDashOffset = -lineaOffset;
+    ctx.beginPath(); ctx.moveTo(400, 0); ctx.lineTo(400, canvas.height); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.shadowBlur = 0;
-  }
-
-  function dibujarPuertas(q) {
-    const progreso = Math.max(0, Math.min(1, (puertaY + 120) / 480));
-    const escala = 0.55 + progreso * 0.45;
-    const ancho = 260 * escala;
-    const alto = 75 * escala;
-
-    const xIzq = 400 - (140 * escala) - ancho / 2;
-    const xDer = 400 + (140 * escala) - ancho / 2;
-
-    // Puerta Izquierda
-    dibujarPortal(xIzq, puertaY, ancho, alto, q.izq, "#00f0ff");
-    // Puerta Derecha
-    dibujarPortal(xDer, puertaY, ancho, alto, q.der, "#c084fc");
-  }
-
-  function dibujarPortal(x, y, w, h, texto, color) {
-    ctx.save();
-    ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 3;
-    ctx.shadowBlur = 15;
-    ctx.shadowColor = color;
-    ctx.beginPath();
-    ctx.roundRect(x, y, w, h, 10);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = "#ffffff";
-    ctx.font = `bold ${Math.max(11, Math.floor(w / 17))}px sans-serif`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(texto, x + w / 2, y + h / 2, w - 16);
-    ctx.restore();
   }
 
   function dibujarAuto(x, y) {
-    ctx.save();
-    // Estela de turbo
-    ctx.fillStyle = "rgba(0, 240, 255, 0.3)";
-    ctx.beginPath();
-    ctx.moveTo(x - 18, y + 65);
-    ctx.lineTo(x + 18, y + 65);
-    ctx.lineTo(x, y + 95 + Math.random() * 15);
-    ctx.closePath();
-    ctx.fill();
-
-    // Carrocería deportiva neón
-    ctx.shadowBlur = 20;
-    ctx.shadowColor = "#00f0ff";
-    ctx.fillStyle = "#1e293b";
-    ctx.strokeStyle = "#00f0ff";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.roundRect(x - 28, y, 56, 70, 14);
-    ctx.fill();
-    ctx.stroke();
-
-    // Parabrisas brillante
-    ctx.fillStyle = "#38bdf8";
-    ctx.beginPath();
-    ctx.roundRect(x - 20, y + 16, 40, 22, 6);
-    ctx.fill();
-
-    // Luces delanteras
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(x - 22, y + 2, 10, 5);
-    ctx.fillRect(x + 12, y + 2, 10, 5);
+    ctx.save(); ctx.shadowBlur = 16; ctx.shadowColor = "#00f0ff"; ctx.fillStyle = "#00f0ff";
+    ctx.beginPath(); ctx.roundRect(x - 26, y - 42, 52, 84, 12); ctx.fill();
+    ctx.shadowBlur = 0; ctx.fillStyle = "#0f172a";
+    ctx.beginPath(); ctx.roundRect(x - 19, y - 22, 38, 22, 6); ctx.fill();
+    ctx.fillStyle = "#fef08a"; ctx.fillRect(x - 20, y - 44, 10, 4); ctx.fillRect(x + 10, y - 44, 10, 4);
     ctx.restore();
   }
 
-  function verificarColision() {
-    const q = preguntasCarrito[indice];
-    const eleccion = carril === 0 ? "izq" : "der";
-    if (eleccion === q.correcta) {
-      puntos += 100;
-      velocidad += 0.12;
-      mensajeFeedback = "¡Correcto! " + q.dato;
-      colorFeedback = "#22c55e";
-    } else {
-      vidas--;
-      mensajeFeedback = "Incorrecto: " + q.dato;
-      colorFeedback = "#ef4444";
-    }
-    timerFeedback = 110;
-    indice++;
-    actualizarHUD();
-
-    if (vidas <= 0 || indice >= preguntasCarrito.length) {
-      jugando = false;
-      overlay.style.display = "flex";
-      tituloOverlay.textContent = vidas > 0 ? "¡Carrera Completada!" : "¡Fin del recorrido!";
-      textoOverlay.textContent = `Obtuviste ${puntos} puntos. ${vidas > 0 ? "¡Excelente trabajo demostrando lo aprendido!" : "Inténtalo de nuevo para superar el reto."}`;
-      btnIniciar.textContent = "Jugar de nuevo";
-    } else {
-      puertaY = -380;
-      preguntaEl.textContent = preguntasCarrito[indice].pregunta;
-    }
+  function dibujarPortones() {
+    const p = bancoCarrito[idx];
+    if (!p) return;
+    const lados = [{ x: 155, texto: p.izq }, { x: 415, texto: p.der }];
+    lados.forEach((lado) => {
+      ctx.fillStyle = "rgba(30, 41, 59, 0.92)"; ctx.strokeStyle = "#8b5cf6"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.roundRect(lado.x, portonY, 230, 62, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 16px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(lado.texto, lado.x + 115, portonY + 31, 210);
+    });
   }
 
-  function bucleJuego() {
+  function loop() {
     if (!jugando) return;
-
-    offsetLinea = (offsetLinea + velocidad * 2) % 55;
-    puertaY += velocidad;
-
-    const destinoX = carril === 0 ? 250 : 550;
-    carX += (destinoX - carX) * 0.18;
+    lineaOffset = (lineaOffset + vel * 1.5) % 50;
+    portonY += vel;
+    const objetivoX = carril === 0 ? 270 : 530;
+    autoX += (objetivoX - autoX) * 0.2;
 
     dibujarCarretera();
-    dibujarPuertas(preguntasCarrito[indice]);
-    dibujarAuto(carX, 340);
+    dibujarPortones();
+    dibujarAuto(autoX, 360);
 
-    if (timerFeedback > 0) {
-      ctx.fillStyle = colorFeedback;
-      ctx.font = "bold 16px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(mensajeFeedback, 400, 35);
-      timerFeedback--;
+    if (portonY >= 295) {
+      const elegido = carril === 0 ? "izq" : "der";
+      if (elegido === bancoCarrito[idx].ok) { puntos += 100; vel += 0.25; }
+      else { vidas--; }
+      idx++;
+      if (vidas <= 0) {
+        jugando = false; actualizarHUD();
+        if (overlay) overlay.style.display = "flex";
+        if (tituloOverlay) tituloOverlay.textContent = "Sin Vidas";
+        if (textoOverlay) textoOverlay.textContent = `Obtuviste ${puntos} puntos. ¡Inténtalo de nuevo!`;
+        if (btnIniciar) btnIniciar.textContent = "Reintentar";
+        return;
+      }
+      cargarPregunta();
     }
-
-    if (puertaY >= 325) {
-      verificarColision();
-    }
-
-    if (jugando) requestAnimationFrame(bucleJuego);
+    requestAnimationFrame(loop);
   }
 
+  if (btnIniciar) {
+    btnIniciar.onclick = () => {
+      jugando = true; puntos = 0; vidas = 3; idx = 0; carril = 0; autoX = 270; vel = 3.2;
+      if (overlay) overlay.style.display = "none";
+      cargarPregunta();
+      requestAnimationFrame(loop);
+    };
+  }
+
+    document.addEventListener("keydown", (e) => {
+    if (!jugando) return;
+    const tecla = e.key.toLowerCase();
+    if (e.key === "ArrowLeft" || tecla === "a") carril = 0;
+    if (e.key === "ArrowRight" || tecla === "d") carril = 1;
+  });
+
+  const btnIzq = document.getElementById("btn-izq");
+  const btnDer = document.getElementById("btn-der");
+  if (btnIzq) btnIzq.onclick = () => { if (jugando) carril = 0; };
+  if (btnDer) btnDer.onclick = () => { if (jugando) carril = 1; };
+
   dibujarCarretera();
-  dibujarAuto(250, 340);
-});
+  dibujarAuto(270, 360);
+})();

@@ -162,10 +162,10 @@
     <div class="marcador-carrito">
       <span>Puntos: <strong id="carrito-puntos">0</strong></span>
       <span>Vidas: <strong id="carrito-vidas">❤️❤️❤️</strong></span>
-      <span>Pregunta: <strong id="carrito-progreso">1/6</strong></span>
+      <span>Pregunta: <strong id=id="carrito-nivel">1/6</strong></span>
     </div>
 
-    <div class="caja-pregunta-carrito" id="carrito-pregunta">
+    <div class="caja-pregunta-carrito" id=id="pregunta-carrito">
       ¡Presiona "Iniciar Carrera" para comenzar!
     </div>
 
@@ -184,8 +184,43 @@
     </div>
   </div>
 </section>
+ <section class="juego-shooter-seccion" id="juego-shooter">
+  <div class="contenedor">
+    <span class="etiqueta-neon" style="border-color: #ef4444; color: #f87171; background: rgba(239,68,68,0.15);">MOTOR 3D EN PRIMERA PERSONA</span>
+    <h2>Operación Mente Clara: Arena 3D</h2>
+    <p>Muévete con <strong>W A S D</strong> · Apunta con el <strong>Mouse</strong> · Dispara con <strong>Clic</strong> · Tienda de armas con tecla <strong>B</strong></p>
+
+    <div class="marcador-carrito" style="max-width: 750px;">
+      <span>Salud: <strong id="cs-vida" style="color:#22c55e;">100 HP</strong></span>
+      <span>Dinero: <strong id="cs-dinero" style="color:#facc15;">$800</strong></span>
+      <span>Arma: <strong id="cs-arma" style="color:#38bdf8;">Pistola 9mm</strong></span>
+      <span>Eliminados: <strong id="cs-kills">0</strong></span>
+    </div>
+
+    <div class="contenedor-canvas" style="border-color: #ef4444; box-shadow: 0 0 30px rgba(239, 68, 68, 0.35);">
+      <canvas id="canvasCS" width="800" height="460"></canvas>
+      
+      <div class="overlay-carrito" id="overlay-cs">
+        <h3 id="titulo-cs" style="color: #f87171;">Arena Táctica 3D</h3>
+        <p id="texto-cs">Haz clic dentro para bloquear el mouse. Usa <strong>W A S D</strong> para caminar, elimina las amenazas antes de que te alcancen y presiona <strong>B</strong> para comprar mejores armas.</p>
+        <button id="btn-iniciar-cs" class="btn-neon" style="background: linear-gradient(90deg, #ef4444, #8b5cf6); color: #fff;">Entrar a la Partida</button>
+      </div>
+
+      <div class="overlay-carrito" id="tienda-cs" style="display: none; background: rgba(5, 8, 20, 0.92);">
+        <h3 style="color: #facc15;">🛒 Tienda Táctica (Presiona B para cerrar)</h3>
+        <p>Tu saldo disponible: <strong id="tienda-saldo" style="color:#facc15;">$800</strong></p>
+        <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; margin-top: 10px;">
+          <button onclick="comprarItem('smg')" class="btn-control" style="border-color:#38bdf8; color:#fff;">Subfusil MP5 ($1,500)</button>
+          <button onclick="comprarItem('rifle')" class="btn-control" style="border-color:#f87171; color:#fff;">Rifle M4A1 ($2,700)</button>
+          <button onclick="comprarItem('vida')" class="btn-control" style="border-color:#22c55e; color:#fff;">Botiquín +50 HP ($600)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
   </main>
 
   <footer><div class="contenedor pie"><a class="logo" href="#inicio">MENTE <span>EN CLARO</span></a><p>Ciencia para comprender. Información para decidir.</p><p>Proyecto educativo · Todos los contenidos en español</p></div></footer>
+  <script src="counter3d.js"></script>
 </body>
 </html>
