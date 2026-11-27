@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--fondo:#070b18;--panel:#101a30;--panel2:#14213b;--cian:#43e5f5;--morado:#a78bfa;--texto:#f4f7ff;--suave:#aab6d0;--borde:#263653;--verde:#66e3ad;--rojo:#ff8294}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 5%,#18254b 0,transparent 32%),radial-gradient(circle at 5% 35%,#102d45 0,transparent 28%),var(--fondo);color:var(--texto);font-family:Manrope,Arial,sans-serif;line-height:1.65}a{color:var(--cian)}button{font:inherit;cursor:pointer}.contenedor{width:min(1120px,92%);margin:auto}.barra{position:sticky;top:0;z-index:20;background:#080e1ded;border-bottom:1px solid var(--borde);backdrop-filter:blur(14px)}.navegacion{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-weight:900;letter-spacing:2px;color:var(--texto);text-decoration:none}.logo span{color:var(--cian)}.enlaces{display:flex;gap:22px;flex-wrap:wrap}.enlaces a{text-decoration:none;color:var(--suave);font-size:.9rem}.enlaces a:hover{color:var(--cian)}.menu-movil{display:none;background:transparent;color:var(--texto);border:1px solid var(--borde);border-radius:8px;padding:6px 10px}
+.portada{min-height:620px;padding:80px 0 65px;display:grid;grid-template-columns:1.15fr .85fr;gap:35px;align-items:center}.sobrelinea{color:var(--cian);font-size:.78rem;font-weight:800;letter-spacing:2.5px}.portada h1{font-size:clamp(3rem,7vw,5.8rem);line-height:1.02;margin:16px 0}.portada h1 span{color:var(--cian);text-shadow:0 0 25px #43e5f555}.introduccion{max-width:650px;color:var(--suave);font-size:1.12rem}.botones,.fila-botones{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.boton{border:1px solid var(--cian);border-radius:11px;padding:11px 17px;font-weight:800;text-decoration:none;display:inline-block;transition:.2s}.boton:hover{transform:translateY(-2px);filter:brightness(1.12)}.principal{background:var(--cian);color:#07101e}.secundario{background:transparent;color:var(--texto);border-color:var(--borde)}.etiquetas,.pillrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.etiquetas span{font-size:.78rem;color:var(--suave);border:1px solid var(--borde);border-radius:99px;padding:6px 10px}
+.visual-portada{min-height:330px;display:grid;place-items:center;position:relative}.cerebro{width:235px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#24466c,#14223e 55%,#0a1021 72%);border:1px solid #43e5f588;box-shadow:0 0 65px #43e5f522,inset 0 0 45px #a78bfa22;font-size:6rem;z-index:2}.orbita{position:absolute;width:285px;height:285px;border:1px solid #43e5f577;border-radius:50%;animation:giro 16s linear infinite}.orbita-dos{width:345px;height:345px;border-color:#a78bfa55;animation-direction:reverse;animation-duration:23s}@keyframes giro{to{transform:rotate(360deg)}}.punto{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--cian);box-shadow:0 0 18px var(--cian)}.punto-uno{top:14%;left:28%}.punto-dos{right:13%;top:45%;background:var(--morado)}.punto-tres{bottom:12%;left:35%}
+.seccion{padding:72px 0;scroll-margin-top:75px}.fondo-alterno{background:linear-gradient(120deg,#0b1428,#0e1930 55%,#0a1224);border-top:1px solid #1a2b49;border-bottom:1px solid #1a2b49}.encabezado-seccion{max-width:760px;margin-bottom:30px}.encabezado-seccion h2{font-size:clamp(2rem,4vw,3rem);line-height:1.15;margin:6px 0 12px}.encabezado-seccion>p:last-child{color:var(--suave)}.tarjetas{display:grid;gap:17px}.tres-columnas{grid-template-columns:repeat(3,1fr)}.dos-columnas{display:grid;grid-template-columns:1fr 1fr;gap:18px}.tarjeta,.panel-juego{background:linear-gradient(145deg,#14213b,#0d1629);border:1px solid var(--borde);border-radius:18px;padding:23px;box-shadow:0 12px 35px #0002}.tarjeta h3,.panel-juego h3{margin:7px 0 10px}.tarjeta p,.panel-juego p{color:var(--suave)}.icono{font-size:2rem}.nota,.aviso{padding:15px 17px;border-left:3px solid var(--cian);background:#101a30;border-radius:0 12px 12px 0;margin-top:17px}.aviso{border:1px solid #34496b;border-left:3px solid var(--morado);border-radius:12px;color:var(--suave);margin-top:18px}.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.paso{background:#0c172b;border:1px solid var(--borde);border-radius:12px;padding:13px}.paso b{color:var(--cian);font-size:1.2rem}.paso h4{margin:6px 0}.paso p{font-size:.88rem;margin-bottom:0}
+.lista-mitos{display:grid;gap:12px}.mito{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:17px 19px;background:#111d33;border:1px solid var(--borde);border-radius:14px}.mito h3{font-size:1rem;margin:0}.respuesta{color:var(--suave);margin:12px 0 0}.boton-revelar{white-space:nowrap;background:transparent;border:1px solid var(--cian);color:var(--cian);padding:8px 12px;border-radius:9px}.etiqueta{display:inline-block;color:var(--cian);border:1px solid #43e5f566;border-radius:99px;padding:4px 10px;font-size:.72rem;font-weight:800;letter-spacing:1px}.progreso{height:8px;background:#263653;border-radius:99px;overflow:hidden;margin:18px 0 9px}.progreso span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--cian),var(--morado));transition:width .3s}.texto-suave{color:var(--suave);font-size:.9rem}.panel-juego{border-color:#40557c}.panel-juego h3{font-size:1.25rem}.opciones{display:grid;gap:10px;margin:17px 0}.opciones button{background:#172744;color:var(--texto);border:1px solid #344b70;padding:12px 14px;border-radius:11px;text-align:left}.opciones button:hover:not(:disabled){border-color:var(--cian)}.opciones button:disabled{cursor:default;opacity:.9}.retroalimentacion{display:none;margin-top:14px;padding:13px;border-radius:11px}.retroalimentacion.visible{display:block}.correcto{background:#10352e;border:1px solid #2c9874}.incorrecto{background:#3a202c;border:1px solid #b44d66}.centro{text-align:center}.ruleta{width:205px;height:205px;border-radius:50%;margin:24px auto;background:conic-gradient(var(--cian) 0 25%,var(--morado) 25% 50%,#236b89 50% 75%,#7654c7 75%);display:grid;place-items:center;border:8px solid #1a2c4c;box-shadow:0 0 35px #43e5f533}.ruleta span{background:#0c1426;border-radius:50%;padding:28px;text-align:center;font-weight:900}.detective{margin-top:18px}.detective .opciones button{width:100%}.pie{padding:30px 0;color:var(--suave);font-size:.9rem}.pie p{margin:5px 0}
+@media(max-width:800px){.portada{grid-template-columns:1fr;padding-top:55px}.visual-portada{min-height:290px}.enlaces{display:none;position:absolute;top:70px;left:0;right:0;background:#080e1d;padding:18px 4%;border-bottom:1px solid var(--borde)}.enlaces.abierto{display:grid;grid-template-columns:1fr 1fr}.menu-movil{display:block}.tres-columnas{grid-template-columns:1fr 1fr}.dos-columnas{grid-template-columns:1fr}}@media(max-width:540px){.tres-columnas,.pasos{grid-template-columns:1fr}.portada h1{font-size:3.2rem}.mito{align-items:flex-start;flex-direction:column}.visual-portada{transform:scale(.85)}.seccion{padding:55px 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* === ESTILOS DEL JUEGO DEL CARRITO === */
+.juego-carrito-seccion {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.etiqueta-neon {
+  display: inline-block;
+  background: rgba(0, 240, 255, 0.15);
+  color: #00f0ff;
+  border: 1px solid #00f0ff;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.marcador-carrito {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  padding: 12px 25px;
+  border-radius: 12px;
+  max-width: 600px;
+  margin: 20px auto 15px;
+  font-size: 1.1rem;
+  color: #e2e8f0;
+}
+
+.caja-pregunta-carrito {
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+  border: 1px solid #38bdf8;
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: bold;
+  padding: 16px 24px;
+  border-radius: 12px;
+  max-width: 800px;
+  margin: 0 auto 15px;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.25);
+}
+
+.contenedor-canvas {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid #8b5cf6;
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+}
+
+#canvasCarrito {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #070b19;
+}
+
+.overlay-carrito {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 11, 25, 0.85);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.overlay-carrito h3 {
+  font-size: 2rem;
+  color: #00f0ff;
+  margin-bottom: 10px;
+}
+
+.overlay-carrito p {
+  max-width: 500px;
+  margin-bottom: 20px;
+  color: #cbd5e1;
+}
+
+.btn-neon {
+  background: linear-gradient(90deg, #00f0ff, #8b5cf6);
+  color: #070b19;
+  font-weight: bold;
+  font-size: 1.1rem;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+  transition: transform 0.2s;
+}
+
+.btn-neon:hover {
+  transform: scale(1.05);
+}
+
+.controles-tactiles {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 15px;
+}
+
+.btn-control {
+  background: rgba(30, 41, 59, 0.9);
+  color: #00f0ff;
+  border: 1px solid #00f0ff;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-control:active {
+  background: #00f0ff;
+  color: #070b19;
+}

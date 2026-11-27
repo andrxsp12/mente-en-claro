@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MENTE EN CLARO: ciencia, pensamiento crítico y prevención para adolescentes.">
+  <title>MENTE EN CLARO | Ciencia y prevención</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="juegos.js" defer></script>
+</head>
+<body>
+  <header class="barra">
+    <nav class="contenedor navegacion" aria-label="Navegación principal">
+      <a class="logo" href="#inicio">MENTE <span>EN CLARO</span></a>
+      <button class="menu-movil" id="menuMovil" aria-label="Mostrar menú" aria-expanded="false">☰</button>
+      <div class="enlaces" id="enlaces">
+        <a href="#ciencia">La ciencia</a>
+        <a href="#cerebro">El cerebro</a>
+        <a href="#mitos">Mitos</a>
+        <a href="#juegos">Juegos</a>
+        <a href="jovenes.html" style="color: #00f0ff; font-weight: bold;">Realidad Juvenil</a>
+        <a href="#fuentes">Fuentes</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="portada contenedor" id="inicio">
+      <div class="portada-texto">
+        <p class="sobrelinea">CIENCIA · PENSAMIENTO CRÍTICO · PREVENCIÓN</p>
+        <h1>Piensa claro.<br><span>Decide informado.</span></h1>
+        <p class="introduccion">Explora cómo algunas sustancias psicoactivas pueden afectar al cerebro y al organismo. Aprende a reconocer información engañosa y a tomar decisiones basadas en evidencia.</p>
+        <div class="botones">
+          <a class="boton principal" href="#ciencia">Explorar la ciencia <span aria-hidden="true">↘</span></a>
+          <a class="boton secundario" href="#juegos">Ir a los juegos</a>
+        </div>
+        <div class="etiquetas">
+          <span>Información en español</span><span>Retos interactivos</span><span>Fuentes confiables</span>
+        </div>
+      </div>
+      <div class="visual-portada" aria-label="Ilustración decorativa de un cerebro">
+        <div class="orbita orbita-una"></div><div class="orbita orbita-dos"></div>
+        <div class="cerebro">🧠</div>
+        <span class="punto punto-uno"></span><span class="punto punto-dos"></span><span class="punto punto-tres"></span>
+      </div>
+    </section>
+
+    <section class="seccion contenedor" id="ciencia">
+      <div class="encabezado-seccion">
+        <p class="sobrelinea">01 / CONCEPTOS CLAVE</p>
+        <h2>¿Qué son las sustancias psicoactivas?</h2>
+        <p>Son sustancias que actúan sobre el sistema nervioso central y pueden modificar procesos como la percepción, el estado de ánimo, la conciencia o la conducta.</p>
+      </div>
+      <div class="tarjetas tres-columnas">
+        <article class="tarjeta"><div class="icono">🧠</div><h3>Sistema nervioso</h3><p>Recibe y procesa información, y coordina funciones del organismo mediante redes de neuronas.</p></article>
+        <article class="tarjeta"><div class="icono">⚡</div><h3>Mensajeros químicos</h3><p>Las neuronas se comunican mediante señales eléctricas y sustancias llamadas neurotransmisores.</p></article>
+        <article class="tarjeta"><div class="icono">🔬</div><h3>Efectos diferentes</h3><p>Los efectos dependen de la sustancia y de factores personales y contextuales. No son iguales para todas las personas.</p></article>
+      </div>
+      <div class="nota"><strong>Recuerda:</strong> que una sustancia sea legal, común o de origen natural no significa que esté libre de riesgos.</div>
+    </section>
+
+    <section class="seccion fondo-alterno" id="cerebro">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <p class="sobrelinea">02 / QUÍMICA Y CEREBRO</p>
+          <h2>¿Cómo se comunican las neuronas?</h2>
+          <p>La comunicación neuronal depende de señales químicas y eléctricas muy precisas. Algunas sustancias psicoactivas pueden alterar este proceso.</p>
+        </div>
+        <div class="dos-columnas">
+          <article class="tarjeta">
+            <h3>El recorrido de una señal</h3>
+            <div class="pasos">
+              <div class="paso"><b>01</b><h4>Señal eléctrica</h4><p>Un impulso recorre la neurona.</p></div>
+              <div class="paso"><b>02</b><h4>Mensajeros</h4><p>Se liberan neurotransmisores en la sinapsis.</p></div>
+              <div class="paso"><b>03</b><h4>Recepción</h4><p>La siguiente neurona recibe la señal mediante receptores.</p></div>
+            </div>
+          </article>
+          <article class="tarjeta">
+            <h3>¿Dónde intervienen algunas sustancias?</h3>
+            <p>Pueden influir en la liberación, recepción o eliminación de neurotransmisores. El mecanismo depende de cada sustancia y no es igual en todos los casos.</p>
+            <div class="nota"><strong>Idea científica:</strong> no existe un único mecanismo que explique los efectos de todas las sustancias psicoactivas.</div>
+          </article>
+        </div>
+        <div class="aviso"><strong>Durante la adolescencia:</strong> el cerebro continúa desarrollándose. La exposición a sustancias psicoactivas puede afectar procesos relacionados con el aprendizaje, la memoria y el control de impulsos. Los riesgos varían y no permiten predecir exactamente lo que ocurrirá a cada persona.</div>
+      </div>
+    </section>
+
+    <section class="seccion contenedor" id="mitos">
+      <div class="encabezado-seccion">
+        <p class="sobrelinea">03 / VERIFICACIÓN</p>
+        <h2>Mitos frente a evidencia</h2>
+        <p>Lee cada afirmación y pulsa el botón para conocer qué indica la evidencia científica.</p>
+      </div>
+      <div class="lista-mitos">
+        <article class="mito"><div><h3>«Si algo es natural, no puede hacer daño».</h3><p class="respuesta" hidden>FALSO. El origen natural no garantiza seguridad. Algunas sustancias naturales pueden ser tóxicas o afectar al organismo.</p></div><button class="boton-revelar" aria-expanded="false">Comprobar</button></article>
+        <article class="mito"><div><h3>«Todas las sustancias psicoactivas actúan igual».</h3><p class="respuesta" hidden>FALSO. Tienen composiciones y mecanismos diferentes. Sus efectos y riesgos no deben generalizarse.</p></div><button class="boton-revelar" aria-expanded="false">Comprobar</button></article>
+        <article class="mito"><div><h3>«Una publicación viral siempre contiene información comprobada».</h3><p class="respuesta" hidden>FALSO. Que algo se comparta mucho no demuestra que sea cierto. Revisa quién lo publica, la fecha y las fuentes originales.</p></div><button class="boton-revelar" aria-expanded="false">Comprobar</button></article>
+        <article class="mito"><div><h3>«Pedir orientación es una señal de responsabilidad».</h3><p class="respuesta" hidden>VERDADERO. Consultar a un adulto de confianza o a un profesional de salud ayuda a recibir orientación segura y basada en evidencia.</p></div><button class="boton-revelar" aria-expanded="false">Comprobar</button></article>
+      </div>
+    </section>
+
+    <section class="seccion fondo-alterno" id="juegos">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <p class="sobrelinea">04 / APRENDE JUGANDO</p>
+          <h2>Zona de desafíos</h2>
+          <p>Participa, responde y comprueba lo que aprendiste. ¡Puedes jugar con toda la clase!</p>
+        </div>
+        <div class="dos-columnas">
+          <article class="panel-juego">
+            <span class="etiqueta">DESAFÍO CIENTÍFICO</span>
+            <div class="progreso"><span id="barraProgreso"></span></div>
+            <p class="texto-suave" id="numeroPregunta">Pregunta 1 de 5</p>
+            <h3 id="pregunta">¿Qué es un neurotransmisor?</h3>
+            <div class="opciones" id="opciones"></div>
+            <div class="retroalimentacion" id="retroalimentacion" role="status" aria-live="polite"></div>
+            <div class="fila-botones"><button class="boton principal" id="siguiente" hidden>Siguiente pregunta</button><button class="boton secundario" id="reiniciar" hidden>Volver a jugar</button></div>
+            <p class="texto-suave" id="marcador">Puntuación: 0</p>
+          </article>
+          <article class="panel-juego centro">
+            <span class="etiqueta">RULETA DEL CONOCIMIENTO</span>
+            <div class="ruleta"><span id="temaRuleta">¡Gira!</span></div>
+            <button class="boton principal" id="girar">Girar ruleta</button>
+            <p class="texto-suave" id="resultadoRuleta" role="status" aria-live="polite">Descubre un tema para conversar en clase.</p>
+          </article>
+        </div>
+
+        <article class="panel-juego detective">
+          <span class="etiqueta">RETO: DETECTIVES DE LA INFORMACIÓN</span>
+          <h3>¿Confiarías en esta publicación?</h3>
+          <p>«Un video anónimo afirma que una sustancia es totalmente segura porque muchas personas la usan».</p>
+          <p><strong>¿Qué deberías hacer primero?</strong></p>
+          <div class="opciones">
+            <button class="opcion-detective">Compartirlo porque tiene muchas visitas.</button>
+            <button class="opcion-detective">Buscar la fuente original y contrastar con organismos científicos.</button>
+            <button class="opcion-detective">Creerlo si tiene comentarios positivos.</button>
+          </div>
+          <div class="retroalimentacion" id="respuestaDetective" role="status" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion contenedor" id="fuentes">
+      <div class="encabezado-seccion">
+        <p class="sobrelinea">05 / INFORMACIÓN CONFIABLE</p>
+        <h2>Consulta las fuentes</h2>
+        <p>La información de salud debe contrastarse con instituciones especializadas y publicaciones científicas.</p>
+      </div>
+      <div class="tarjetas dos-columnas">
+        <article class="tarjeta"><h3>Organización Mundial de la Salud (OMS)</h3><p>Información internacional sobre salud, prevención y bienestar.</p><a href="https://www.who.int/es" target="_blank" rel="noopener noreferrer">Visitar la OMS ↗</a></article>
+        <article class="tarjeta"><h3>Oficina de las Naciones Unidas contra la Droga y el Delito</h3><p>Informes y recursos sobre prevención y tendencias relacionadas con drogas.</p><a href="https://www.unodc.org/" target="_blank" rel="noopener noreferrer">Visitar la UNODC ↗</a></article>
+        <article class="tarjeta"><h3>Instituto Nacional sobre el Abuso de Drogas (NIDA)</h3><p>Investigaciones y explicaciones sobre el cerebro, la adolescencia y las sustancias.</p><a href="https://nida.nih.gov/es" target="_blank" rel="noopener noreferrer">Visitar NIDA en español ↗</a></article>
+        <article class="tarjeta"><h3>Ministerio de Salud del Perú</h3><p>Orientación y recursos oficiales de salud en el contexto peruano.</p><a href="https://www.gob.pe/minsa" target="_blank" rel="noopener noreferrer">Visitar el MINSA ↗</a></article>
+      </div>
+      <p class="aviso">Este sitio es un recurso educativo. No reemplaza la orientación de profesionales de salud. Ante dudas o situaciones de riesgo, busca apoyo de un adulto de confianza o de un servicio de salud.</p>
+    </section>
+    <section class="juego-carrito-seccion" id="juego-carrito">
+  <div class="contenedor">
+    <span class="etiqueta-neon">JUEGO ARCADE INTERACTIVO</span>
+    <h2>Ruta Científica: Elige la puerta correcta</h2>
+    <p>Usa las flechas <strong>◀ ▶</strong> de tu teclado (o los botones) para conducir el auto hacia la respuesta correcta.</p>
+    
+    <div class="marcador-carrito">
+      <span>Puntos: <strong id="carrito-puntos">0</strong></span>
+      <span>Vidas: <strong id="carrito-vidas">❤️❤️❤️</strong></span>
+      <span>Pregunta: <strong id="carrito-progreso">1/6</strong></span>
+    </div>
+
+    <div class="caja-pregunta-carrito" id="carrito-pregunta">
+      ¡Presiona "Iniciar Carrera" para comenzar!
+    </div>
+
+    <div class="contenedor-canvas">
+      <canvas id="canvasCarrito" width="800" height="450"></canvas>
+      <div class="overlay-carrito" id="overlay-carrito">
+        <h3 id="titulo-overlay">¿Listo para conducir?</h3>
+        <p id="texto-overlay">Cruza la puerta con la respuesta científica correcta para ganar velocidad y puntos.</p>
+        <button id="btn-iniciar-carrito" class="btn-neon">Iniciar Carrera</button>
+      </div>
+    </div>
+
+    <div class="controles-tactiles">
+      <button id="btn-izq" class="btn-control">◀ Izquierda</button>
+      <button id="btn-der" class="btn-control">Derecha ▶</button>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <footer><div class="contenedor pie"><a class="logo" href="#inicio">MENTE <span>EN CLARO</span></a><p>Ciencia para comprender. Información para decidir.</p><p>Proyecto educativo · Todos los contenidos en español</p></div></footer>
+</body>
+</html>
